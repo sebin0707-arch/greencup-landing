@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그린컵 민트 텀블러 사전예약</title>
+<style>
+  :root{--mint:#4FC3A8;--mint-dark:#2f9b83;--mint-soft:#e9f7f3;--ink:#2B2F33;--muted:#5d646b;--line:#e3e8e6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.7;word-break:keep-all}
+  img{display:block;max-width:100%;height:auto}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  section{padding:80px 0}
+  h2{font-size:30px;line-height:1.35;margin-bottom:12px}
+  .eyebrow{color:var(--mint-dark);font-weight:700;font-size:14px;letter-spacing:.08em;margin-bottom:8px}
+  .lead{color:var(--muted);margin-bottom:40px}
+  .btn{display:inline-block;background:var(--mint);color:#fff;font-weight:700;font-size:17px;padding:15px 34px;border-radius:999px;border:0;text-decoration:none;cursor:pointer}
+  .btn:hover{background:var(--mint-dark)}
+
+  header{padding:18px 0;border-bottom:1px solid var(--line)}
+  header img{height:22px;width:auto}
+
+  /* 배너 */
+  .hero{position:relative;background:#efeae4}
+  .hero>img{width:100%;aspect-ratio:1672/941;object-fit:cover;object-position:left center}
+  .hero .copy{position:absolute;top:0;bottom:0;left:48%;right:5%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  .hero .tag{background:var(--mint);color:#fff;font-size:14px;font-weight:700;padding:4px 14px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(20px,3vw,38px);line-height:1.45;font-weight:800;margin-bottom:14px}
+  .hero h1 em{font-style:normal;color:var(--mint-dark)}
+  .hero p{font-size:clamp(13px,1.4vw,17px);color:var(--muted);margin-bottom:24px}
+
+  /* 제품 소개 */
+  .feature{display:flex;align-items:center;gap:48px;margin-bottom:56px}
+  .feature:nth-child(even){flex-direction:row-reverse}
+  .feature img{flex:0 0 48%;width:48%;border-radius:18px}
+  .feature .txt{flex:1}
+  .feature h3{font-size:22px;margin-bottom:8px}
+  .feature p{color:var(--muted)}
+  .feature .no{color:var(--mint);font-weight:800;font-size:14px;letter-spacing:.1em}
+
+  /* 데이터 */
+  .data{background:var(--mint-soft)}
+  .card{background:#fff;border-radius:18px;padding:32px;box-shadow:0 2px 14px rgba(43,47,51,.05)}
+  .bar-row{display:grid;grid-template-columns:150px 1fr 56px;align-items:center;gap:14px;margin:14px 0}
+  .bar-row .track{background:#eef2f1;border-radius:8px;height:30px;overflow:hidden}
+  .bar-row .fill{height:100%;background:var(--mint);border-radius:8px}
+  .bar-row.empty .fill{width:0}
+  .bar-row b{text-align:right}
+  .note{font-size:14px;color:var(--muted);margin-top:18px}
+  .pending{border:1px dashed #b5c4bf;color:var(--muted);border-radius:12px;padding:14px 18px;font-size:14px;margin-top:20px;background:#fafdfc}
+
+  /* 후기 */
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .review{border:1px solid var(--line);border-radius:16px;padding:24px;background:#fff;margin:0}
+  .stars{color:var(--mint);letter-spacing:3px;font-size:18px;margin-bottom:10px}
+  .review blockquote{font-size:16px;margin-bottom:14px}.review figcaption{color:var(--muted);font-size:13px}
+
+  /* 폼 */
+  .reserve{background:var(--ink);color:#fff;text-align:center}
+  .reserve .lead{color:#c9d0d4}
+  .info{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+  .info span{background:rgba(255,255,255,.1);padding:6px 16px;border-radius:999px;font-size:14px}
+  form{max-width:440px;margin:0 auto;text-align:left}
+  label{display:block;font-size:14px;margin:16px 0 6px;color:#e6eaec}
+  input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid transparent;font-size:16px;font-family:inherit}
+  input:focus{outline:3px solid var(--mint)}
+  form .btn{width:100%;margin-top:26px}
+  .thanks{display:none;text-align:center;margin-top:24px;color:var(--mint);font-weight:700}
+
+  footer{padding:36px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+  footer img{height:18px;width:auto;margin:0 auto 12px;opacity:.9}
+
+  @media(max-width:760px){
+    section{padding:56px 0}
+    .hero{display:flex;flex-direction:column}
+    .hero>img{aspect-ratio:4/3;object-position:30% center}
+    .hero .copy{position:static;padding:28px 24px;align-items:flex-start}
+    .hero h1{font-size:22px}
+    .feature,.feature:nth-child(even){flex-direction:column;gap:18px}
+    .feature img{flex:none;width:100%}
+    .bar-row{grid-template-columns:100px 1fr 46px}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><img src="images/logo.png" alt="GREEN CUP"></div></header>
+
+<!-- 1. 상단 배너 -->
+<div class="hero">
+  <img src="images/hero-banner.png" alt="민트색 스테인리스 텀블러">
+  <div class="copy">
+    <span class="tag">사전예약 · 2026.12.23 – 2026.12.26</span>
+    <h1>350ml 민트 스테인리스 텀블러,<br><em>색 때문에 아쉬웠던 분들</em>을 위해<br>새로 준비했어요.</h1>
+    <p>선명한 민트로 만나는 그린컵 신제품</p>
+    <a class="btn" href="#reserve">사전예약 신청하기</a>
+  </div>
+</div>
+
+<!-- 2. 제품 소개 -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">PRODUCT</div>
+    <h2>매일 쓰기 좋은 350ml 텀블러</h2>
+    <p class="lead">보온, 소재, 구매 안내까지 한눈에 확인해 보세요.</p>
+
+    <div class="feature">
+      <img src="images/thermal.png" alt="김이 나는 민트 텀블러" width="1200" height="960">
+      <div class="txt"><div class="no">01</div><h3>최대 12H 유지 보온</h3><p>스테인리스 소재로 만든 350ml 텀블러예요. 최대 12시간 유지되는 보온으로 하루 내내 따뜻하게 즐겨 보세요.</p></div>
+    </div>
+    <div class="feature">
+      <img src="images/eco-material.png" alt="화분 옆의 민트 텀블러" width="1200" height="960">
+      <div class="txt"><div class="no">02</div><h3>오래 쓰는 친환경 선택</h3><p>한 번 사서 오래 쓰는 텀블러로, 일상의 작은 실천을 같이 해요. 소재와 수치 등 세부 내용은 확정 후 알려드릴게요.</p></div>
+    </div>
+    <div class="feature">
+      <img src="images/purchase-info.png" alt="상자 옆의 민트 텀블러" width="1200" height="960">
+      <div class="txt"><div class="no">03</div><h3>사전예약 혜택</h3><p>사전예약가 <b>13,900원</b>, 전용세척제 1pk, 스트로우, 드립커피백 2bag을 함께 드려요. 출고는 구매일로부터 익일이에요. 교환·환불은 단순변심 수령 후 7일, 하자 30일 이내예요.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 데이터로 보는 이유 -->
+<section class="data">
+  <div class="wrap">
+    <div class="eyebrow">WHY COLOR</div>
+    <h2>데이터로 보는 이유</h2>
+    <p class="lead">텀블러를 고를 때 가장 먼저 보는 것은 디자인이에요.</p>
+    <div class="card">
+      <strong>구매 결정 요인 (협회 소비자 조사, n=1,200)</strong>
+      <div class="bar-row"><span>1순위 디자인</span><div class="track"><div class="fill" style="width:34%"></div></div><b>34%</b></div>
+      <p class="note">출처: 협회 소비자 조사 (2026-11-12 발행, 2차 자료). 바 길이는 0–100% 기준이에요.</p>
+          </div>
+  </div>
+</section>
+
+<!-- 4. 고객 후기 -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">REVIEWS</div>
+    <h2>고객 후기</h2>
+    <p class="lead">그린컵 350ml 텀블러를 먼저 써 본 분들의 후기예요. (신제품 출시 전이라 기존 색상 제품 후기예요.)</p>
+    <div class="reviews">
+      <figure class="review"><div class="stars" aria-label="별점 5점">★★★★★</div><blockquote>아침에 담은 커피가 저녁까지 따뜻해요. 보온력 정말 만족스러워요.</blockquote><figcaption>인스타그램 · 파스텔 핑크 350ml</figcaption></figure>
+      <figure class="review"><div class="stars" aria-label="별점 5점">★★★★★</div><blockquote>분리가 잘 돼서 구석구석 씻기 편합니다.</blockquote><figcaption>자사몰 · 파스텔 핑크 350ml</figcaption></figure>
+      <figure class="review"><div class="stars" aria-label="별점 4점">★★★★☆</div><blockquote>무게가 가벼워서 매일 들고 다니기 좋아요.</blockquote><figcaption>네이버쇼핑 · 비비드 오렌지 350ml</figcaption></figure>
+      <figure class="review"><div class="stars" aria-label="별점 5점">★★★★★</div><blockquote>심플한 디자인이라 사무실에서 쓰기 부담 없어요.</blockquote><figcaption>커뮤니티 · 네온 옐로우 350ml</figcaption></figure>
+    </div>
+  </div></section>
+
+<!-- 5. 사전예약 폼 -->
+<section class="reserve" id="reserve">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--mint)">PRE-ORDER</div>
+    <h2>민트 텀블러, 먼저 만나보세요 🌱</h2>
+    <p class="lead">이름과 이메일을 남겨주시면 사전예약 안내를 보내드려요.</p>
+    <div class="info"><span>13,900원</span><span>전용세척제 1pk·스트로우·드립커피백 2bag 제공</span><span>2026.12.23 – 2026.12.26</span></div>
+    <form id="f">
+      <label for="n">이름</label>
+      <input id="n" name="name" type="text" required autocomplete="name" placeholder="홍길동">
+      <label for="e">이메일</label>
+      <input id="e" name="email" type="email" required autocomplete="email" placeholder="name@example.com">
+      <label for="p">휴대폰 번호</label>
+      <input id="p" name="phone" type="tel" inputmode="numeric" required autocomplete="tel" maxlength="13" pattern="01[016789]-\d{3,4}-\d{4}" title="010-1234-5678 형식으로 입력해 주세요" placeholder="010-1234-5678">
+      <button class="btn" type="submit">사전예약 신청하기</button>
+    </form>
+    <p class="thanks" id="t">신청 내용을 확인했어요. 감사합니다!</p>
+  </div>
+</section>
+
+<!-- 6. 하단 -->
+<footer>
+  <img src="images/logo.png" alt="GREEN CUP">
+  <p>© 2026 GREEN CUP. 교환·환불은 단순변심 수령 후 7일, 하자 30일 이내 가능해요.</p>
+</footer>
+
+<script>
+  document.getElementById('p').addEventListener('input',function(){
+    var d=this.value.replace(/\D/g,'').slice(0,11), o=d;
+    if(d.length>7){o=d.slice(0,3)+'-'+(d.length>10?d.slice(3,7)+'-'+d.slice(7):d.slice(3,6)+'-'+d.slice(6));}
+    else if(d.length>3){o=d.slice(0,3)+'-'+d.slice(3);}
+    this.value=o;
+  });
+  document.getElementById('f').addEventListener('submit',function(e){
+    e.preventDefault();
+    this.style.display='none';
+    document.getElementById('t').style.display='block';
+  });
+</script>
+</body>
+</html>
